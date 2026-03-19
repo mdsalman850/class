@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassHub — Modern Learning Platform</title>
+  <meta name="description" content="ClassHub is a modern learning platform where students and educators connect. Sign up today and unlock your potential." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">ClassHub</a>
+    <div class="nav-links">
+      <div id="nav-loggedout">
+        <button class="btn btn-outline" id="open-login-btn">Log In</button>
+        <button class="btn btn-primary" id="open-signup-btn">Sign Up</button>
+      </div>
+      <div id="user-badge">
+        <div class="avatar" id="avatar-initials">U</div>
+        <span id="nav-email"></span>
+        <button class="btn btn-danger" id="logout-btn" style="padding:0.4rem 1rem;font-size:0.82rem;">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero Section ───────────────────────────────────────── -->
+  <main>
+    <section class="hero">
+      <div class="hero-tag">Welcome to ClassHub</div>
+      <h1>Learn Smarter,<br><span>Grow Faster</span></h1>
+      <p>
+        A beautiful, modern platform designed for students and educators.
+        Access your classes, track progress, and connect with peers — all in one place.
+      </p>
+
+      <!-- CTA buttons (shown when logged OUT) -->
+      <div class="hero-cta" id="hero-cta-loggedout">
+        <button class="btn btn-primary" id="hero-signup-btn">Get Started Free →</button>
+        <button class="btn btn-outline" id="hero-login-btn">Log In</button>
+      </div>
+
+      <!-- Welcome panel (shown when logged IN) -->
+      <div id="welcome-panel">
+        <div class="welcome-card">
+          <h3>Welcome back, <span id="welcome-name"></span>! 👋</h3>
+          <p>You're logged in. Ask your questions below.</p>
+        </div>
+        <a href="#ask-section" class="btn btn-primary" style="margin-top:0.5rem;">Ask a Question ↓</a>
+      </div>
+    </section>
+
+    <!-- ── Ask a Question Section (only visible when logged in) ── -->
+    <section id="ask-section" style="display:none;">
+      <div class="ask-wrapper">
+
+        <!-- Question Form -->
+        <div class="ask-card">
+          <div class="ask-card-header">
+            <span class="ask-icon">💬</span>
+            <div>
+              <h2>Ask a Question</h2>
+              <p>Submit your question and get help from the community.</p>
+            </div>
+          </div>
+
+          <form id="question-form" novalidate>
+            <div class="form-group">
+              <label for="q-subject">Subject / Topic</label>
+              <input type="text" id="q-subject" placeholder="e.g. Mathematics, Science, History…" maxlength="80" />
+            </div>
+            <div class="form-group">
+              <label for="q-text">Your Question <span style="color:#ff6b9d">*</span></label>
+              <textarea id="q-text" rows="4" placeholder="Type your question here…" required maxlength="1000"></textarea>
+            </div>
+            <div id="q-char-count" class="char-count">0 / 1000</div>
+
+            <div id="q-message"></div>
+
+            <button type="submit" class="btn btn-primary" id="q-submit-btn" style="width:100%;padding:0.85rem;font-size:1rem;border-radius:12px;margin-top:0.5rem;">
+              Submit Question
+            </button>
+          </form>
+        </div>
+
+        <!-- My Questions Feed -->
+        <div class="my-questions-card">
+          <h3>📋 My Questions</h3>
+          <p class="feed-subtitle">Your submitted questions appear here in real time.</p>
+          <div id="questions-feed">
+            <div class="feed-empty">No questions yet. Ask your first one! 🚀</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Features Section ──────────────────────────────────── -->
+    <section class="features">
+      <div class="section-title">
+        <h2>Everything You Need</h2>
+        <p>Powerful tools to supercharge your learning journey.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <h3>Smart Courses</h3>
+          <p>Curated content tailored to your learning style and pace with adaptive recommendations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Progress Tracking</h3>
+          <p>Visualize your growth with detailed analytics and milestone achievements.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h3>Live Collaboration</h3>
+          <p>Study rooms, group projects, and peer-to-peer learning in real time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Secure &amp; Private</h3>
+          <p>Firebase-powered authentication ensures your data is always safe and encrypted.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Works Everywhere</h3>
+          <p>Fully responsive on desktop, tablet, and mobile — learn anytime, anywhere.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Lightning Fast</h3>
+          <p>Optimized for speed so you spend less time waiting and more time learning.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────── -->
+  <footer>
+    <p>© 2026 ClassHub · Built with Firebase · <a href="#">Privacy Policy</a></p>
+  </footer>
+
+  <!-- ── Auth Modal ──────────────────────────────────────────── -->
+  <div id="auth-overlay" role="dialog" aria-modal="true" aria-label="Authentication">
+    <div class="auth-modal">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close">✕</button>
+      <h2 id="modal-title">Welcome back</h2>
+      <p class="subtitle" id="modal-subtitle">Sign in to continue your journey.</p>
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tab-login"  data-tab="login">Log In</button>
+        <button class="tab-btn"        id="tab-signup" data-tab="signup">Sign Up</button>
+      </div>
+      <div id="auth-message"></div>
+      <form id="auth-form" novalidate>
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="••••••••" required autocomplete="current-password" minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Scripts ─────────────────────────────────────────────── -->
+  <script type="module">
+    import { initAuthStateListener, loginUser, registerUser, logoutUser } from './js/auth.js';
+    import { submitQuestion, listenMyQuestions } from './js/questions.js';
+
+    // ── DOM refs ────────────────────────────────────────────────
+    const overlay        = document.getElementById('auth-overlay');
+    const closeBtn       = document.getElementById('modal-close-btn');
+    const tabLogin       = document.getElementById('tab-login');
+    const tabSignup      = document.getElementById('tab-signup');
+    const form           = document.getElementById('auth-form');
+    const emailInput     = document.getElementById('auth-email');
+    const passwordInput  = document.getElementById('auth-password');
+    const submitBtn      = document.getElementById('submit-btn');
+    const msgBox         = document.getElementById('auth-message');
+    const modalTitle     = document.getElementById('modal-title');
+    const modalSubtitle  = document.getElementById('modal-subtitle');
+
+    const navLoggedout   = document.getElementById('nav-loggedout');
+    const userBadge      = document.getElementById('user-badge');
+    const navEmail       = document.getElementById('nav-email');
+    const avatarInitials = document.getElementById('avatar-initials');
+    const logoutBtn      = document.getElementById('logout-btn');
+
+    const heroCtas       = document.getElementById('hero-cta-loggedout');
+    const welcomePanel   = document.getElementById('welcome-panel');
+    const welcomeName    = document.getElementById('welcome-name');
+
+    const askSection     = document.getElementById('ask-section');
+    const qForm          = document.getElementById('question-form');
+    const qText          = document.getElementById('q-text');
+    const qSubject       = document.getElementById('q-subject');
+    const qSubmitBtn     = document.getElementById('q-submit-btn');
+    const qMessage       = document.getElementById('q-message');
+    const qCharCount     = document.getElementById('q-char-count');
+    const questionsFeed  = document.getElementById('questions-feed');
+
+    let currentTab   = 'login';
+    let unsubscribe  = null;         // Firestore listener cleanup
+    let currentUser  = null;
+
+    // ── Char counter ────────────────────────────────────────────
+    qText.addEventListener('input', () => {
+      const len = qText.value.length;
+      qCharCount.textContent = `${len} / 1000`;
+      qCharCount.style.color = len > 900 ? '#ff6b9d' : 'var(--text-muted)';
+    });
+
+    // ── Auth helpers ────────────────────────────────────────────
+    function showMsg(text, type = 'error') {
+      msgBox.textContent = text;
+      msgBox.className   = type;
+      msgBox.style.display = 'block';
+    }
+    function clearMsg() {
+      msgBox.style.display = 'none';
+      msgBox.className = '';
+    }
+    function setLoading(loading) {
+      if (loading) {
+        submitBtn.innerHTML = '<span class="spinner"></span> Please wait…';
+        submitBtn.disabled  = true;
+      } else {
+        submitBtn.textContent = currentTab === 'login' ? 'Log In' : 'Create Account';
+        submitBtn.disabled    = false;
+      }
+    }
+    function openModal(tab = 'login') { switchTab(tab); overlay.classList.add('active'); emailInput.focus(); }
+    function closeModal()             { overlay.classList.remove('active'); clearMsg(); form.reset(); }
+    function switchTab(tab) {
+      currentTab = tab;
+      if (tab === 'login') {
+        tabLogin.classList.add('active'); tabSignup.classList.remove('active');
+        modalTitle.textContent = 'Welcome back'; modalSubtitle.textContent = 'Sign in to continue your journey.';
+        submitBtn.textContent  = 'Log In';
+      } else {
+        tabSignup.classList.add('active'); tabLogin.classList.remove('active');
+        modalTitle.textContent = 'Create account'; modalSubtitle.textContent = 'Join thousands of learners today.';
+        submitBtn.textContent  = 'Create Account';
+      }
+      clearMsg(); form.reset();
+    }
+
+    // ── Render questions feed ───────────────────────────────────
+    function renderFeed(questions) {
+      if (!questions.length) {
+        questionsFeed.innerHTML = '<div class="feed-empty">No questions yet. Ask your first one! 🚀</div>';
+        return;
+      }
+      questionsFeed.innerHTML = questions.map(q => {
+        const date   = q.createdAt ? new Date(q.createdAt.seconds * 1000).toLocaleString() : 'Just now';
+        const status = q.status === 'answered'
+          ? '<span class="q-badge answered">✅ Answered</span>'
+          : '<span class="q-badge pending">⏳ Pending</span>';
+        const answer = q.answer ? `<div class="q-answer"><strong>Answer:</strong> ${q.answer}</div>` : '';
+        return `
+          <div class="q-item">
+            <div class="q-item-top">
+              <span class="q-subject">${escHtml(q.subject)}</span>
+              ${status}
+            </div>
+            <p class="q-text">${escHtml(q.question)}</p>
+            ${answer}
+            <span class="q-date">${date}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // ── Auth state ──────────────────────────────────────────────
+    function showLoggedIn(user) {
+      currentUser = user;
+      const email    = user.email || '';
+      const initials = email.charAt(0).toUpperCase();
+
+      navLoggedout.style.display = 'none';
+      userBadge.style.display    = 'flex';
+      avatarInitials.textContent = initials;
+      navEmail.textContent       = email;
+
+      heroCtas.style.display     = 'none';
+      welcomePanel.style.display = 'flex';
+      welcomeName.textContent    = email.split('@')[0];
+
+      askSection.style.display   = 'block';
+
+      // Start real-time listener
+      if (unsubscribe) unsubscribe();
+      unsubscribe = listenMyQuestions(user.uid, renderFeed);
+
+      closeModal();
+    }
+
+    function showLoggedOut() {
+      currentUser = null;
+      navLoggedout.style.display = '';
+      userBadge.style.display    = 'none';
+      heroCtas.style.display     = '';
+      welcomePanel.style.display = 'none';
+      askSection.style.display   = 'none';
+      if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+    }
+
+    // ── Auth form submit ────────────────────────────────────────
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearMsg();
+      const email    = emailInput.value.trim();
+      const password = passwordInput.value;
+      if (!email || !password) { showMsg('Please fill in all fields.'); return; }
+      if (password.length < 6)  { showMsg('Password must be at least 6 characters.'); return; }
+      setLoading(true);
+      try {
+        if (currentTab === 'login') { await loginUser(email, password); }
+        else { await registerUser(email, password); showMsg('Account created! You are now logged in.', 'success'); }
+      } catch (err) {
+        const map = {
+          'auth/user-not-found':        'No account found with this email.',
+          'auth/wrong-password':        'Incorrect password. Try again.',
+          'auth/email-already-in-use':  'This email is already registered.',
+          'auth/invalid-email':         'Please enter a valid email address.',
+          'auth/weak-password':         'Password must be at least 6 characters.',
+          'auth/invalid-credential':    'Invalid email or password.',
+          'auth/network-request-failed':'Network error. Check your connection.',
+        };
+        showMsg(map[err.code] || err.message);
+      } finally { setLoading(false); }
+    });
+
+    // ── Question form submit ────────────────────────────────────
+    qForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const question = qText.value.trim();
+      const subject  = qSubject.value.trim();
+      if (!question) {
+        qMessage.textContent   = '⚠️ Please write your question.';
+        qMessage.className     = 'q-msg error';
+        qMessage.style.display = 'block';
+        return;
+      }
+      qSubmitBtn.innerHTML = '<span class="spinner"></span> Submitting…';
+      qSubmitBtn.disabled  = true;
+      qMessage.style.display = 'none';
+      try {
+        await submitQuestion(currentUser, question, subject);
+        qForm.reset();
+        qCharCount.textContent = '0 / 1000';
+        qMessage.textContent   = '✅ Question submitted successfully!';
+        qMessage.className     = 'q-msg success';
+        qMessage.style.display = 'block';
+        setTimeout(() => { qMessage.style.display = 'none'; }, 3500);
+      } catch (err) {
+        qMessage.textContent   = '❌ Failed to submit: ' + err.message;
+        qMessage.className     = 'q-msg error';
+        qMessage.style.display = 'block';
+      } finally {
+        qSubmitBtn.textContent = 'Submit Question';
+        qSubmitBtn.disabled    = false;
+      }
+    });
+
+    // ── Logout ──────────────────────────────────────────────────
+    logoutBtn.addEventListener('click', async () => { try { await logoutUser(); } catch (_) {} });
+
+    // ── Button listeners ────────────────────────────────────────
+    document.getElementById('open-login-btn').addEventListener('click',  () => openModal('login'));
+    document.getElementById('open-signup-btn').addEventListener('click', () => openModal('signup'));
+    document.getElementById('hero-login-btn').addEventListener('click',  () => openModal('login'));
+    document.getElementById('hero-signup-btn').addEventListener('click', () => openModal('signup'));
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+    tabLogin.addEventListener('click',  () => switchTab('login'));
+    tabSignup.addEventListener('click', () => switchTab('signup'));
+
+    // ── Watch auth state ────────────────────────────────────────
+    initAuthStateListener(showLoggedIn, showLoggedOut);
+  </script>
+
+</body>
+</html>
